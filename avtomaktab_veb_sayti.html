@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AvtoMaktab — Professional Haydovchilik Kurslari</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script src="animatsiya.js">
+         </script>
+
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-blue-500 selection:text-white">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-5 right-5 z-50 transform translate-x-full transition-transform duration-300 ease-in-out bg-slate-900 text-white px-6 py-4 rounded-xl shadow-2xl flex items-center gap-3 border border-slate-700">
+        <div id="toast-icon" class="text-emerald-400 text-xl"><i class="fa-solid fa-circle-check"></i></div>
+        <div>
+            <h4 id="toast-title" class="font-semibold text-sm">Muvaffaqiyatli!</h4>
+            <p id="toast-msg" class="text-xs text-slate-300">Arizangiz qabul qilindi. Tez orada bog'lanamiz!</p>
+        </div>
+    </div>
+
+    <!-- HEADER / NAVBAR -->
+    <header class="sticky top-0 z-40 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white shadow-lg shadow-blue-500/30 group-hover:scale-105 transition-transform duration-300">
+                        <i class="fa-solid fa-steering-wheel text-2xl group-hover:rotate-180 transition-transform duration-700"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-black tracking-tight text-white block leading-none">AVTO<span class="text-blue-500">MAKTAB</span></span>
+                        <span class="text-[10px] text-slate-400 font-medium tracking-widest uppercase">Drive Academy</span>
+                    </div>
+                </a>
+
+                <!-- Nav Links Desktop -->
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a href="#home" class="text-sm font-medium text-blue-400 transition-colors">Bosh sahifa</a>
+                    <a href="#courses" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Kurslar & Toifalar</a>
+                    <a href="#features" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Afzalliklar</a>
+                    <a href="#calculator" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Kalkulyator</a>
+                    <a href="#reviews" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Sharhlar</a>
+                    <a href="#faq" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">FAQ</a>
+                    <a href="#contact" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Aloqa</a>
+                </nav>
+
+                <!-- Action Button -->
+                <div class="hidden sm:flex items-center gap-4">
+                    <a href="tel:+998901234567" class="text-slate-300 hover:text-white text-sm font-medium flex items-center gap-2">
+                        <i class="fa-solid fa-phone text-blue-500"></i> +998 (90) 123-45-67
+                    </a>
+                    <button onclick="openModal()" class="relative inline-flex items-center justify-center px-6 py-2.5 text-sm font-semibold text-white transition-all duration-300 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-xl hover:from-blue-500 hover:to-indigo-500 shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 hover:-translate-y-0.5 active:translate-y-0">
+                        A'zo bo'lish
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="lg:hidden text-slate-300 hover:text-white p-2">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-slate-900 border-b border-slate-800 px-4 pt-2 pb-6 space-y-3">
+            <a href="#home" class="block py-2 text-base font-medium text-blue-400">Bosh sahifa</a>
+            <a href="#courses" class="block py-2 text-base font-medium text-slate-300">Kurslar</a>
+            <a href="#features" class="block py-2 text-base font-medium text-slate-300">Afzalliklar</a>
+            <a href="#calculator" class="block py-2 text-base font-medium text-slate-300">Kalkulyator</a>
+            <a href="#reviews" class="block py-2 text-base font-medium text-slate-300">Sharhlar</a>
+            <a href="#faq" class="block py-2 text-base font-medium text-slate-300">FAQ</a>
+            <a href="#contact" class="block py-2 text-base font-medium text-slate-300">Aloqa</a>
+            <button onclick="openModal()" class="w-full mt-2 py-3 text-center font-semibold text-white bg-blue-600 rounded-xl shadow-lg">
+                A'zo bo'lish
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="relative bg-slate-900 text-white pt-12 pb-24 lg:pt-20 lg:pb-32 overflow-hidden">
+        <!-- Background Glowing Blobs -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-600/20 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-10 right-10 w-[400px] h-[400px] bg-indigo-600/15 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Column Text -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold uppercase tracking-wider mb-6">
+                        <span class="w-2 h-2 rounded-full bg-blue-400 animate-ping"></span>
+                        Yangi guruhlarga qabul boshlandi
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+                        Orzuvingizdagi <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-300 to-amber-300">Haydovchilik</span> Guvohnomasini Oling!
+                    </h1>
+
+                    <p class="mt-6 text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
+                        Zamonaviy avtodrom, malakali yo'riqchilar hamda qulay dars jadvali. Birinchi urinishdayoq imtihondan o'tish kafolati va moslashuvchan to'lov imkoniyati!
+                    </p>
+
+                    <!-- Quick Enrollment Widget -->
+                    <div class="mt-8 p-3 sm:p-4 rounded-2xl glass-card max-w-2xl mx-auto lg:mx-0 shadow-2xl">
+                        <form id="hero-quick-form" class="grid sm:grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-xs font-medium text-slate-400 mb-1 text-left">Toifa</label>
+                                <select id="hero-category" class="w-full bg-slate-800/90 border border-slate-700 text-white text-sm rounded-xl px-3 py-2.5 focus:outline-none focus:border-blue-500">
+                                    <option value="B">B Toifa (Eng ommabop)</option>
+                                    <option value="A">A Toifa (Mototsikl)</option>
+                                    <option value="C">C Toifa (Yuk)</option>
+                                    <option value="D">D Toifa (Avtobus)</option>
+                                    <option value="VIP">VIP Express</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-400 mb-1 text-left">Telefon Raqam</label>
+                                <input type="tel" id="hero-phone" placeholder="+998 90 123 45 67" required class="w-full bg-slate-800/90 border border-slate-700 text-white text-sm rounded-xl px-3 py-2.5 focus:outline-none focus:border-blue-500">
+                            </div>
+                            <div class="flex items-end">
+                                <button type="submit" class="w-full py-2.5 px-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-sm font-semibold rounded-xl transition-all shadow-md flex items-center justify-center gap-2">
+                                    <span>Yozilish</span>
+                                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Trust indicators -->
+                    <div class="mt-8 flex items-center justify-center lg:justify-start gap-6 text-slate-400 text-xs">
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-shield-halved text-emerald-400 text-sm"></i> Davlat litsenziyasiga ega</span>
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-clock text-amber-400 text-sm"></i> Erkin dars jadvali</span>
+                    </div>
+                </div>
+
+                <!-- Right Column Graphic Card -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative rounded-3xl overflow-hidden border border-slate-700/60 bg-gradient-to-b from-slate-800 to-slate-900 p-6 shadow-2xl">
+                        <!-- Hero Badge -->
+                        <div class="absolute top-4 right-4 bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span> 98% O'tish Ko'rsatkichi
+                        </div>
+
+                        <img src="./img/mss09133.jpg" alt="Avtomaktab mashinasi" class="w-full h-64 object-cover rounded-2xl shadow-md mb-6 hover:scale-[1.02] transition-transform duration-500">
+
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-slate-800/80 border border-slate-700/50">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center text-lg">
+                                        <i class="fa-solid fa-car-side"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-white">Zamonaviy Avtopark</h4>
+                                        <p class="text-xs text-slate-400">Chevrolet Cobalt, Gentra, Tracker</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs text-blue-400 font-semibold">2023-2024</span>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-slate-800/80 border border-slate-700/50">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center text-lg">
+                                        <i class="fa-solid fa-user-tie"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-white">Oliy Ma'lumotli Instructorlar</h4>
+                                        <p class="text-xs text-slate-400">10+ yillik tajribali mutaxassislar</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs text-amber-400 font-semibold">Pro</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="mt-16 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 pt-10 border-t border-slate-800/80">
+                <div class="p-6 rounded-2xl glass-card text-center">
+                    <div class="text-3xl sm:text-4xl font-extrabold text-blue-400 mb-1">5,000+</div>
+                    <div class="text-xs sm:text-sm text-slate-400 font-medium">Muvaffaqiyatli Bitiruvchilar</div>
+                </div>
+                <div class="p-6 rounded-2xl glass-card text-center">
+                    <div class="text-3xl sm:text-4xl font-extrabold text-emerald-400 mb-1">98%</div>
+                    <div class="text-xs sm:text-sm text-slate-400 font-medium">Imtihondan O'tish Darajasi</div>
+                </div>
+                <div class="p-6 rounded-2xl glass-card text-center">
+                    <div class="text-3xl sm:text-4xl font-extrabold text-amber-400 mb-1">12+</div>
+                    <div class="text-xs sm:text-sm text-slate-400 font-medium">Yillik Ish Tajribasi</div>
+                </div>
+                <div class="p-6 rounded-2xl glass-card text-center">
+                    <div class="text-3xl sm:text-4xl font-extrabold text-indigo-400 mb-1">25+</div>
+                    <div class="text-xs sm:text-sm text-slate-400 font-medium">Yangi Mashinalar</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORIES / COURSES SECTION -->
+    <section id="courses" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-blue-600 mb-2">O'quv Dasturlari</h2>
+                <h3 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Haydovchilik Toifalari va Kurslar</h3>
+                <p class="mt-4 text-slate-600 text-sm sm:text-base">O'zingizga mos bo'lgan toifani tanlang va professional tayyorgarlikni bugundanoq boshlang.</p>
+                
+                <!-- Category Filter Buttons -->
+                <div class="mt-8 flex flex-wrap items-center justify-center gap-2">
+                    <button onclick="filterCategory('all')" class="cat-btn active-cat px-5 py-2 rounded-xl text-sm font-semibold transition-all bg-blue-600 text-white shadow-md">Barchasi</button>
+                    <button onclick="filterCategory('b')" class="cat-btn px-5 py-2 rounded-xl text-sm font-semibold transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">B Toifa</button>
+                    <button onclick="filterCategory('a')" class="cat-btn px-5 py-2 rounded-xl text-sm font-semibold transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">A Toifa</button>
+                    <button onclick="filterCategory('c')" class="cat-btn px-5 py-2 rounded-xl text-sm font-semibold transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">C Toifa</button>
+                    <button onclick="filterCategory('vip')" class="cat-btn px-5 py-2 rounded-xl text-sm font-semibold transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">VIP Express</button>
+                </div>
+            </div>
+
+            <!-- Cards Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="courses-grid">
+                
+                <!-- Card 1: B Toifasi -->
+                <div class="course-card group bg-white rounded-3xl p-6 border border-slate-200/80 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 relative flex flex-col justify-between" data-cat="b">
+                    <div class="absolute top-6 right-6 bg-blue-100 text-blue-700 text-xs font-bold px-3 py-1 rounded-full">Eng Ommabop</div>
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-2xl shadow-lg shadow-blue-500/30 mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-car"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-900 mb-2">'B' Toifasi — Yengil Avtomobillar</h4>
+                        <p class="text-xs text-slate-500 mb-6 leading-relaxed">Engil mashinalarni boshqarish huquqi. Nazariy va amaliy mashg'ulotlarni o'z ichiga oladi.</p>
+                        
+                        <div class="space-y-3 mb-6 text-sm text-slate-700">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-regular fa-clock text-blue-600 w-5"></i>
+                                <span>Davomiyligi: <b>3 oy</b></span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-gauge-high text-blue-600 w-5"></i>
+                                <span>Amaliyot: <b>40 soat</b></span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-gears text-blue-600 w-5"></i>
+                                <span>Uzatmalar: <b>Mexanika / Avtomat</b></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between mb-4">
+                            <div>
+                                <span class="text-xs text-slate-400 block">Kurs narxi</span>
+                                <span class="text-2xl font-extrabold text-slate-900">2,800,000 <span class="text-xs font-normal text-slate-500">so'm</span></span>
+                            </div>
+                        </div>
+                        <button onclick="openModalWithCourse('B Toifa (Yengil Avto)')" class="w-full py-3 bg-slate-900 hover:bg-blue-600 text-white font-semibold text-sm rounded-xl transition-colors flex items-center justify-center gap-2">
+                            <span>A'zo Bo'lish</span>
+                            <i class="fa-solid fa-chevron-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 2: A Toifasi -->
+                <div class="course-card group bg-white rounded-3xl p-6 border border-slate-200/80 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 relative flex flex-col justify-between" data-cat="a">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-2xl shadow-lg shadow-amber-500/30 mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-motorcycle"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-900 mb-2">'A' Toifasi — Mototsikllar</h4>
+                        <p class="text-xs text-slate-500 mb-6 leading-relaxed">Mototsikl va mopedlarni xavfsiz boshqarish bo'yicha maxsus va tezlashtirilgan kurs.</p>
+                        
+                        <div class="space-y-3 mb-6 text-sm text-slate-700">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-regular fa-clock text-amber-500 w-5"></i>
+                                <span>Davomiyligi: <b>1.5 oy</b></span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-gauge-high text-amber-500 w-5"></i>
+                                <span>Amaliyot: <b>20 soat</b></span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-helmet-safety text-amber-500 w-5"></i>
+                                <span>Ekipirovka: <b>Ta'minlanadi</b></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between mb-4">
+                            <div>
+                                <span class="text-xs text-slate-400 block">Kurs narxi</span>
+                                <span class="text-2xl font-extrabold text-slate-900">1,500,000 <span class="text-xs font-normal text-slate-500">so'm</span></span>
+                            </div>
+                        </div>
+                        <button onclick="openModalWithCourse('A Toifa (Mototsikl)')" class="w-full py-3 bg-slate-900 hover:bg-amber-500 text-white font-semibold text-sm rounded-xl transition-colors flex items-center justify-center gap-2">
+                            <span>A'zo Bo'lish</span>
+                            <i class="fa-solid fa-chevron-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 3: C Toifasi -->
+                <div class="course-card group bg-white rounded-3xl p-6 border border-slate-200/80 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 relative flex flex-col justify-between" data-cat="c">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-2xl shadow-lg shadow-emerald-500/30 mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-truck"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-900 mb-2">'C' Toifasi — Yuk Avtomobillari</h4>
+                        <p class="text-xs text-slate-500 mb-6 leading-relaxed">O'g'ir yuk avtomobillarini boshqarish ko'nikmalari hamda professional texnik tayyorgarlik.</p>
+                        
+                        <div class="space-y-3 mb-6 text-sm text-slate-700">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-regular fa-clock text-emerald-600 w-5"></i>
+                                <span>Davomiyligi: <b>2.5 oy</b></span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-gauge-high text-emerald-600 w-5"></i>
+                                <span>Amaliyot: <b>35 soat</b></span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-truck-ramp-box text-emerald-600 w-5"></i>
+                                <span>Maxsus Avtodrom: <b>Mavjud</b></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between mb-4">
+                            <div>
+                                <span class="text-xs text-slate-400 block">Kurs narxi</span>
+                                <span class="text-2xl font-extrabold text-slate-900">3,200,000 <span class="text-xs font-normal text-slate-500">so'm</span></span>
+                            </div>
+                        </div>
+                        <button onclick="openModalWithCourse('C Toifa (Yuk avto)')" class="w-full py-3 bg-slate-900 hover:bg-emerald-600 text-white font-semibold text-sm rounded-xl transition-colors flex items-center justify-center gap-2">
+                            <span>A'zo Bo'lish</span>
+                            <i class="fa-solid fa-chevron-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 4: VIP Express -->
+                <div class="course-card group bg-white rounded-3xl p-6 border-2 border-indigo-500/30 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 relative flex flex-col justify-between" data-cat="vip">
+                    <div class="absolute top-6 right-6 bg-indigo-100 text-indigo-700 text-xs font-bold px-3 py-1 rounded-full">Premium</div>
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-2xl shadow-lg shadow-indigo-500/30 mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-crown"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-900 mb-2">VIP Express — Individul Kurs</h4>
+                        <p class="text-xs text-slate-500 mb-6 leading-relaxed">Shaxsiy jadval, shaxsiy instructor va mashinani uyigizgacha olib borib berish xizmati.</p>
+                        
+                        <div class="space-y-3 mb-6 text-sm text-slate-700">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-regular fa-clock text-indigo-600 w-5"></i>
+                                <span>Davomiyligi: <b>Tezlashtirilgan</b></span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-user-check text-indigo-600 w-5"></i>
+                                <span>Yo'riqchi: <b>Shaxsiy (VIP)</b></span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-calendar-days text-indigo-600 w-5"></i>
+                                <span>Jadval: <b>100% Moslashuvchan</b></span>
+                            </div> 
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between mb-4">
+                            <div>
+                                <span class="text-xs text-slate-400 block">Kurs narxi</span>
+                                <span class="text-2xl font-extrabold text-slate-900">5,000,000 <span class="text-xs font-normal text-slate-500">so'm</span></span>
+                            </div>
+                        </div>
+                        <button onclick="openModalWithCourse('VIP Express Kurs')" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm rounded-xl transition-colors flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/20">
+                            <span>VIP Yozilish</span>
+                            <i class="fa-solid fa-chevron-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                
+
+            </div>
+        </div>
+    </section>
+    <!-- FEATURES / WHY CHOOSE US -->
+    <section id="features" class="py-20 bg-slate-900 text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-blue-400 mb-2">Ustunliklarimiz</h2>
+                <h3 class="text-3xl sm:text-4xl font-extrabold text-white">Nega Aynan Bizning  Avtomaktab?</h3>
+                <p class="mt-4 text-slate-400 text-sm sm:text-base">Biz faqat haydashni o'rgatmaymiz, balki yo'lda o'zingizga bo'lgan ishonchni shakllantiramiz.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Feature 1 -->
+                <div class="p-8 rounded-3xl glass-card border border-slate-800 hover:border-blue-500/40 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center text-xl mb-6">
+                        <i class="fa-solid fa-road"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-white mb-2">Zamonaviy Avtodrom</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">Davlat imtihon markazlari standartlariga 100% mos keladigan zamonaviy yopiq va ochiq mashq maydonchasi.</p>
+                </div> 
+
+                <!-- Feature 2 -->
+                <div class="p-8 rounded-3xl glass-card border border-slate-800 hover:border-amber-500/40 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-xl mb-6">
+                        <i class="fa-solid fa-handshake-angle"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-white mb-2">Sabrli Yo'riqchilar</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">Stress va qo'rquvsiz ta'lim! Instructorlarimiz xushmuomala hamda har bir o'quvchiga individual yondashadi.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="p-8 rounded-3xl glass-card border border-slate-800 hover:border-emerald-500/40 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl mb-6">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-white mb-2">Onlayn & Offlayn Darslar</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">Nazariy darslarni qulay ilovamiz orqali uydan chiqmasdan o'rganish yoki shinam xonalarda qatnashish imkoni.</p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="p-8 rounded-3xl glass-card border border-slate-800 hover:border-indigo-500/40 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-xl mb-6">
+                        <i class="fa-solid fa-credit-card"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-white mb-2">Bo'lib To'lash Imkoniyati</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">Kurs to'lovini 3-4 bosqichga bo'lib to'lang. Ech qanday ortiqcha foizlar va yashirin to'lovlarsiz.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE PRICE CALCULATOR -->
+    <section id="calculator" class="py-20 bg-slate-100">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-200/80 p-6 sm:p-10">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 font-semibold text-xs uppercase tracking-wider">Interaktiv Hizmat</span>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Kurs Qiymatini Hisoblash</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-2">O'zingizga mos sharoitlarni tanlang va aniq narxni bilib oling.</p>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-8 items-center">
+                    <!-- Controls -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <!-- Category Select -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Toifani Tanlang</label>
+                            <div class="grid grid-cols-3 gap-2" id="calc-cat-group">
+                                <button type="button" onclick="calcSelectCat('B', 2800000, this)" class="calc-cat-btn active border-2 border-blue-600 bg-blue-50 text-blue-700 py-3 rounded-xl font-bold text-sm">B Toifa</button>
+                                <button type="button" onclick="calcSelectCat('A', 1500000, this)" class="calc-cat-btn border-2 border-slate-200 text-slate-600 py-3 rounded-xl font-bold text-sm hover:border-slate-300">A Toifa</button>
+                                <button type="button" onclick="calcSelectCat('C', 3200000, this)" class="calc-cat-btn border-2 border-slate-200 text-slate-600 py-3 rounded-xl font-bold text-sm hover:border-slate-300">C Toifa</button>
+                            </div>
+                        </div>
+
+                        <!-- Transmission -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Uzatmalar Qutisi (Transmission)</label>
+                            <div class="grid grid-cols-2 gap-3">
+                                <label class="flex items-center gap-3 p-3 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50">
+                                    <input type="radio" name="trans" value="0" checked onchange="calculateTotal()" class="text-blue-600 focus:ring-blue-500">
+                                    <span class="text-sm font-semibold text-slate-800">Mexanika (MT)</span>
+                                </label>
+                                <label class="flex items-center gap-3 p-3 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50">
+                                    <input type="radio" name="trans" value="300000" onchange="calculateTotal()" class="text-blue-600 focus:ring-blue-500">
+                                    <span class="text-sm font-semibold text-slate-800">Avtomat (AT) <span class="text-xs text-blue-600 font-normal">+300k</span></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Time Schedule -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Dars Vaqti</label>
+                            <select id="calc-time" onchange="calculateTotal()" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm text-slate-800 font-medium focus:outline-none focus:border-blue-500">
+                                <option value="0">Ertalabki guruh (09:00 - 11:00)</option>
+                                <option value="0">Kunduzgi guruh (14:00 - 16:00)</option>
+                                <option value="200000">Kechki guruh (18:30 - 20:30) [+200,000 so'm]</option>
+                                <option value="150000">Dam olish kunlari (Shanba/Yakshanba) [+150,000 so'm]</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Result Box -->
+                    <div class="lg:col-span-5 bg-slate-900 rounded-2xl p-6 text-white text-center flex flex-col justify-between h-full border border-slate-800 shadow-xl">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold mb-4">
+                                <i class="fa-solid fa-tag"></i> 10% Onlayn Chegirma
+                            </span>
+                            <div class="text-slate-400 text-xs uppercase tracking-wider mb-1">Jami Taxminiy Qiymat:</div>
+                            <div id="calc-result" class="text-3xl sm:text-4xl font-extrabold text-blue-400">2,800,000 SO'M</div>
+                            <p class="text-[11px] text-slate-400 mt-2">Darsliklar va amaliyot yoqilg'i xarajatlari ushbu summaning ichida.</p>
+                        </div>
+
+                        <div class="mt-8">
+                            <button onclick="openModalWithCalculated()" class="w-full py-3.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-sm rounded-xl transition-all shadow-lg shadow-blue-500/25">
+                                Ushbu Reja Bilan Yozilish
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS / REVIEWS -->
+    <section id="reviews" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-blue-600 mb-2">Bitiruvchilarimiz Fikri</h2>
+                <h3 class="text-3xl sm:text-4xl font-extrabold text-slate-900">O'quvchilarimiz Nima Deyishadi?</h3>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-md flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-amber-400 gap-1 text-sm mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">"Nazariy darslar juda tushunarli o'tildi. Yo'riqchim Sanjar akaga alohida rahmat, birinchi kuniyoq rulda o'zimni erkin his qildim. Imtihondan 1-urinishda o'tdim!"</p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" class="w-10 h-10 rounded-full object-cover" alt="Student">
+                        <div>
+                            <h5 class="text-sm font-bold text-slate-900">Jasmina Aliyeva</h5>
+                            <span class="text-xs text-slate-400">B Toifa Bitiruvchisi</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-md flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-amber-400 gap-1 text-sm mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">"Kechki guruhda o'qidim, ish bilan birga olib borish juda qulay bo'ldi. Avtodromi imtihon topshiriladigan joy bilan bir xil, shunga hayajon bo'lmadi."</p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" class="w-10 h-10 rounded-full object-cover" alt="Student">
+                        <div>
+                            <h5 class="text-sm font-bold text-slate-900">Otaqoziyev ozodbek</h5>
+                            <span class="text-xs text-slate-400">B Toifa Bitiruvchisi</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-md flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-amber-400 gap-1 text-sm mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">"VIP kursni tanlagandim. Yo'riqchi uyimgacha kelib olib ketardi. Juda professionallik bilan yondashishdi. H hammaga tavsiya qilaman!"</p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80" class="w-10 h-10 rounded-full object-cover" alt="Student">
+                        <div>
+                            <h5 class="text-sm font-bold text-slate-900">Bekzod Karimov</h5>
+                            <span class="text-xs text-slate-400">VIP Express Bitiruvchisi</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION (Accordion) -->
+    <section id="faq" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-blue-600 mb-2">Ko'p Beriladigan Savollar</h2>
+                <h3 class="text-3xl font-extrabold text-slate-900">Savollaringizga Javoblar</h3>
+            </div>
+
+            <div class="space-y-4" id="faq-accordion">
+                <!-- FAQ Item 1 -->
+                <div class="border border-slate-200 rounded-2xl overflow-hidden transition-all duration-200">
+                    <button onclick="toggleFaq(this)" class="w-full text-left p-5 font-bold text-slate-800 flex justify-between items-center hover:bg-slate-50">
+                        <span>O'qishga yozilish uchun qanday hujjatlar kerak?</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="hidden p-5 pt-0 text-sm text-slate-600 border-t border-slate-100 bg-slate-50/50 leading-relaxed">
+                        Yozilish uchun sizga faqat Pasport (yoki ID karta) va 083-guruh tibbiy ma'lumotnomasi kerak bo'ladi. Hujjatlarni topshirish va rasmiylashtirishda xodimlarimiz yordam berishadi.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="border border-slate-200 rounded-2xl overflow-hidden transition-all duration-200">
+                    <button onclick="toggleFaq(this)" class="w-full text-left p-5 font-bold text-slate-800 flex justify-between items-center hover:bg-slate-50">
+                        <span>To'lovni bo'lib to'lash tartibi qanday?</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="hidden p-5 pt-0 text-sm text-slate-600 border-t border-slate-100 bg-slate-50/50 leading-relaxed">
+                        O'qish boshlanishida umumiy summaning kamida 30% qismini to'laysiz. Qolgan summani esa 3 oy davomida bo'lib to'lashingiz mumkin.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="border border-slate-200 rounded-2xl overflow-hidden transition-all duration-200">
+                    <button onclick="toggleFaq(this)" class="w-full text-left p-5 font-bold text-slate-800 flex justify-between items-center hover:bg-slate-50">
+                        <span>Darslarni o'tkazib yuborsam nima bo'ladi?</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="hidden p-5 pt-0 text-sm text-slate-600 border-t border-slate-100 bg-slate-50/50 leading-relaxed">
+                        Onlayn platformamiz orqali qoldirilgan mavzular bo'yicha videodarsliklarni ko'rib chiqishingiz va yo'riqchingiz bilan qo'shimcha vaqt kelishib olishingiz mumkin.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="border border-slate-200 rounded-2xl overflow-hidden transition-all duration-200">
+                    <button onclick="toggleFaq(this)" class="w-full text-left p-5 font-bold text-slate-800 flex justify-between items-center hover:bg-slate-50">
+                        <span>Yakuniy imtihon qayerda va qanday topshiriladi?</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="hidden p-5 pt-0 text-sm text-slate-600 border-t border-slate-100 bg-slate-50/50 leading-relaxed">
+                        Kursni muvaffaqiyatli tugatganingizdan so'ng, YHXX (GSD) Yagona Imtihon Markazida nazariy hamda amaliy imtihon topshirasiz.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT & REGISTRATION SECTION -->
+    <section id="contact" class="py-20 bg-slate-900 text-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12">
+                
+                <!-- Registration Form -->
+                <div class="lg:col-span-7 bg-slate-800/80 p-8 sm:p-10 rounded-3xl border border-slate-700/80 shadow-2xl">
+                    <h3 class="text-2xl font-bold text-white mb-2">Darsga Yozilish Uchin Ariza Qoldiring</h3>
+                    <p class="text-xs text-slate-400 mb-8">Ma'lumotlaringizni qoldiring, mutaxassislarimiz 15 daqiqa ichida siz bilan bog'lanishadi.</p>
+
+                    <form id="main-contact-form" class="space-y-4">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">Ism va Familiyangiz</label>
+                                <input type="text" required placeholder="Ali Valiyev" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">Telefon Raqamingiz</label>
+                                <input type="tel" required placeholder="+998 90 123 45 67" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Tanlangan Toifa</label>
+                            <select id="form-course-select" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500">
+                                <option value="B Toifa">B Toifa (Yengil Avtomobil)</option>
+                                <option value="A Toifa">A Toifa (Mototsikl)</option>
+                                <option value="C Toifa">C Toifa (Yuk Avto)</option>
+                                <option value="VIP Express">VIP Express Kurs</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Qo'shimcha Xabar (Ixtiyoriy)</label>
+                            <textarea rows="3" placeholder="Sizni qiziqtirgan savollar..." class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-sm rounded-xl transition-all shadow-lg shadow-blue-500/25">
+                            Arizani Yuborish
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Info & Map Card -->
+                <div class="lg:col-span-5 flex flex-col justify-between space-y-8">
+                    <div>
+                        <h3 class="text-2xl font-bold text-white mb-6">Aloqa Ma'lumotlari</h3>
+                        
+                        <div class="space-y-5">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-lg shrink-0">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <h5 class="text-xs text-slate-400 font-medium">Bosh Asosiy Filial:</h5>
+                                    <p class="text-sm font-semibold text-white">Toshkent sh., Yunusobod tumani, Amir Temur ko'chasi 107-uy</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-lg shrink-0">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <h5 class="text-xs text-slate-400 font-medium">Telefon:</h5>
+                                    <p class="text-sm font-semibold text-white">+998 (90) 123-45-67 / +998 (71) 200-00-00</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-lg shrink-0">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <h5 class="text-xs text-slate-400 font-medium">Email:</h5>
+                                    <p class="text-sm font-semibold text-white">info@avtomaktab.uz</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Map Mock / Card -->
+                    <div class="rounded-3xl border border-slate-800 bg-slate-800/40 p-4 relative overflow-hidden">
+                        <div class="h-44 rounded-2xl bg-slate-700 flex items-center justify-center relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=600&q=80" alt="Map View" class="w-full h-full object-cover opacity-60">
+                            <div class="absolute inset-0 bg-slate-900/40 flex items-center justify-center">
+                                <a href="https://maps.google.com" target="_blank" class="px-4 py-2 bg-white text-slate-900 text-xs font-bold rounded-xl shadow-lg hover:bg-slate-100 transition-colors flex items-center gap-2">
+                                    <i class="fa-solid fa-map-pin text-red-500"></i> Xaritada Ko'rish
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white">
+                            <i class="fa-solid fa-steering-wheel"></i>
+                        </div>
+                        <span class="text-lg font-extrabold text-white">AVTO<span class="text-blue-500">MAKTAB</span></span>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">Xavfsiz va ishonchli haydashni professional darajada o'rgatuvchi zamonaviy avtomaktab.</p>
+                </div>
+
+                <div>
+                    <h5 class="text-sm font-bold text-white mb-4">Tezkor Havolalar</h5>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#courses" class="hover:text-white transition-colors">Haydovchilik toifalari</a></li>
+                        <li><a href="#calculator" class="hover:text-white transition-colors">Kurs hisoblagich</a></li>
+                        <li><a href="#features" class="hover:text-white transition-colors">Bizning ustunliklarimiz</a></li>
+                        <li><a href="#faq" class="hover:text-white transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h5 class="text-sm font-bold text-white mb-4">Toifalar</h5>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#courses" class="hover:text-white transition-colors">B Toifa (Yengil avto)</a></li>
+                        <li><a href="#courses" class="hover:text-white transition-colors">A Toifa (Mototsikl)</a></li>
+                        <li><a href="#courses" class="hover:text-white transition-colors">C Toifa (Yuk mashinasi)</a></li>
+                        <li><a href="#courses" class="hover:text-white transition-colors">VIP Express Kurs</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h5 class="text-sm font-bold text-white mb-4">Biz Ijtimoiy Tarmoqlarda</h5>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-slate-300 hover:bg-blue-600 hover:text-white transition-all"><i class="fa-brands fa-telegram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-slate-300 hover:bg-pink-600 hover:text-white transition-all"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-slate-300 hover:bg-blue-800 hover:text-white transition-all"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-slate-300 hover:bg-red-600 hover:text-white transition-all"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-slate-800/80 text-center text-xs text-slate-500">
+                &copy; 2026 AVTOMAKTAB. Barcha huquqlar himoyalangan.
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL POPUP FOR ENROLLMENT -->
+    <div id="modal-backdrop" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300 flex items-center justify-center p-4">
+        <div id="modal-box" class="bg-slate-900 border border-slate-800 text-white w-full max-w-md rounded-3xl p-6 sm:p-8 relative transform scale-95 transition-transform duration-300 shadow-2xl">
+            <button onclick="closeModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <h3 class="text-xl font-bold mb-1">O'qishga Yozilish</h3>
+            <p class="text-xs text-slate-400 mb-6">Formani to'ldiring, mutaxassisimiz siz bilan bog'lanadi.</p>
+
+            <form id="modal-form" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Ismingiz</label>
+                    <input type="text" id="modal-name" required placeholder="Ismingizni kiriting" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Telefon Raqamingiz</label>
+                    <input type="tel" id="modal-phone" required placeholder="+998 90 123 45 67" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Kurs Toifasi</label>
+                    <input type="text" id="modal-course" readonly class="w-full bg-slate-800/50 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-blue-400 font-semibold focus:outline-none">
+                </div>
+
+                <button type="submit" class="w-full py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-sm rounded-xl transition-all mt-2">
+                    Arizani Tasdiqlash
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // State for Price Calculator
+        let currentBasePrice = 2800000;
+        let currentCategoryName = "B";
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // FAQ Accordion
+        function toggleFaq(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('i');
+            
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                content.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // Category Filter
+        function filterCategory(cat) {
+            const cards = document.querySelectorAll('.course-card');
+            const buttons = document.querySelectorAll('.cat-btn');
+
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-blue-600', 'text-white');
+                btn.classList.add('bg-white', 'text-slate-600');
+            });
+
+            event.target.classList.remove('bg-white', 'text-slate-600');
+            event.target.classList.add('bg-blue-600', 'text-white');
+
+            cards.forEach(card => {
+                if (cat === 'all' || card.getAttribute('data-cat') === cat) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Price Calculator Logic
+        function calcSelectCat(catName, basePrice, btn) {
+            currentBasePrice = basePrice;
+            currentCategoryName = catName;
+            
+            const buttons = document.querySelectorAll('.calc-cat-btn');
+            buttons.forEach(b => {
+                b.classList.remove('border-blue-600', 'bg-blue-50', 'text-blue-700');
+                b.classList.add('border-slate-200', 'text-slate-600');
+            });
+
+            btn.classList.remove('border-slate-200', 'text-slate-600');
+            btn.classList.add('border-blue-600', 'bg-blue-50', 'text-blue-700');
+
+            calculateTotal();
+        }
+
+        function calculateTotal() {
+            const transAdd = parseInt(document.querySelector('input[name="trans"]:checked').value);
+            const timeAdd = parseInt(document.getElementById('calc-time').value);
+
+            const total = currentBasePrice + transAdd + timeAdd;
+            document.getElementById('calc-result').innerText = total.toLocaleString() + " SO'M";
+        }
+
+        // Modal Handlers
+        const modalBackdrop = document.getElementById('modal-backdrop');
+        const modalBox = document.getElementById('modal-box');
+        const modalCourseInput = document.getElementById('modal-course');
+
+        function openModal() {
+            modalCourseInput.value = "B Toifa (Standart)";
+            modalBackdrop.classList.remove('hidden');
+            setTimeout(() => {
+                modalBackdrop.classList.remove('opacity-0');
+                modalBox.classList.remove('scale-95');
+            }, 10);
+        }
+
+        function openModalWithCourse(courseName) {
+            modalCourseInput.value = courseName;
+            modalBackdrop.classList.remove('hidden');
+            setTimeout(() => {
+                modalBackdrop.classList.remove('opacity-0');
+                modalBox.classList.remove('scale-95');
+            }, 10);
+        }
+
+        function openModalWithCalculated() {
+            const total = document.getElementById('calc-result').innerText;
+            modalCourseInput.value = currentCategoryName + " Toifa (Hisoblangan: " + total + ")";
+            modalBackdrop.classList.remove('hidden');
+            setTimeout(() => {
+                modalBackdrop.classList.remove('opacity-0');
+                modalBox.classList.remove('scale-95');
+            }, 10);
+        }
+
+        function closeModal() {
+            modalBackdrop.classList.add('opacity-0');
+            modalBox.classList.add('scale-95');
+            setTimeout(() => {
+                modalBackdrop.classList.add('hidden');
+            }, 300);
+        }
+
+        // Toast Notifications
+        function showToast(title, msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-title').innerText = title;
+            document.getElementById('toast-msg').innerText = msg;
+
+            toast.classList.remove('translate-x-full');
+            setTimeout(() => {
+                toast.classList.add('translate-x-full');
+            }, 4000);
+        }
+
+        // Form Submission Handling
+        document.getElementById('hero-quick-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            showToast("Muvaffaqiyatli!", "Tezkor arizangiz qabul qilindi.");
+            e.target.reset();
+        });
+
+        document.getElementById('main-contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            showToast("Ariza yuborildi!", "Arizangiz qabul qilindi. Tez orada bog'lanamiz!");
+            e.target.reset();
+        });
+
+        document.getElementById('modal-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            closeModal();
+            showToast("Rahmat!", "Siz muvaffaqiyatli ro'yxatdan o'tdingiz!");
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>
